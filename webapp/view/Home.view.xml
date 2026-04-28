@@ -1,0 +1,92 @@
+<mvc:View
+    controllerName="gmao.app.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page showHeader="false">
+
+        <customHeader>
+            <Bar>
+                <contentMiddle>
+                    <Title text="GMAO – Portail Maintenance" level="H2" titleStyle="H4" />
+                </contentMiddle>
+                <contentRight>
+                    <ObjectStatus title="Site" text="{/site}" state="Information" icon="sap-icon://map" />
+                    <Avatar initials="SV" displaySize="XS" class="sapUiSmallMarginBegin" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Title text="Modules de Maintenance" level="H3" titleStyle="H5"
+                       class="sapUiSmallMarginBottom" />
+
+                <Text text="Site: {/site} — Utilisateur: {/currentUser}"
+                      class="sapUiTinyMarginBottom" />
+
+                <MessageStrip
+                    text="Bienvenue sur le portail GMAO MES. Sélectionnez une tuile pour accéder à la fonction souhaitée."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="true"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom" />
+
+                <FlexBox wrap="Wrap" justifyContent="Start" alignItems="Start">
+
+                    <GenericTile
+                        header="Création d'un Avis"
+                        subheader="Déclarer une anomalie ou un besoin de maintenance"
+                        press="onNavCreationAvis"
+                        class="sapUiSmallMargin">
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <ImageContent src="sap-icon://bell" />
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Acceptation / Refus Avis"
+                        subheader="Valider ou rejeter les avis en attente"
+                        press="onNavAcceptationAvis"
+                        class="sapUiSmallMargin">
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <ImageContent src="sap-icon://task" />
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Affichage / Modification OT"
+                        subheader="Démarrer, suspendre ou terminer un OT"
+                        press="onNavAffichageOT"
+                        class="sapUiSmallMargin">
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <ImageContent src="sap-icon://work-history" />
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                </FlexBox>
+
+                <Text text="GMAO MES v1.0 | SAP Build Code | PLANT"
+                      textAlign="Center"
+                      class="sapUiMediumMarginTop sapUiSmallText" />
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,19 @@
+{
+  "name": "gmao-maintenance",
+  "version": "1.0.0",
+  "description": "GMAO MES – Unified maintenance application",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve --open index.html",
+    "build": "ui5 build --all",
+    "lint": "eslint webapp"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.9.2",
+    "@sap/eslint-plugin-ui5-jsdocs": "^2.0.8",
+    "eslint": "^8.57.0"
+  },
+  "ui5": {
+    "dependencies": []
+  }
+}

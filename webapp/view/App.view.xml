@@ -1,0 +1,9 @@
+<mvc:View
+    controllerName="gmao.app.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <NavContainer id="appNavContainer" />
+
+</mvc:View>

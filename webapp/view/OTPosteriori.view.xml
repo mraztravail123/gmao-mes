@@ -1,0 +1,209 @@
+<mvc:View
+    controllerName="gmao.app.controller.OTPosteriori"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="pageOTPost"
+        showNavButton="false"
+        busy="{/busy}"
+        busyIndicatorDelay="0">
+
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://nav-back" press="onNavBack" tooltip="Retour aux OTs" />
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Création OT à Posteriori" level="H2" titleStyle="H4" />
+                </contentMiddle>
+                <contentRight>
+                    <ObjectStatus title="Site"       text="{/site}"        state="Information" icon="sap-icon://map" />
+                    <ObjectStatus title="Utilisateur" text="{/currentUser}" state="None"
+                                  icon="sap-icon://employee" class="sapUiSmallMarginBegin" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+
+            <MessageStrip
+                text="Enregistrez une intervention déjà réalisée. L'OT et l'Avis seront créés et clôturés automatiquement."
+                type="Information"
+                showIcon="true"
+                class="sapUiSmallMargin" />
+
+            <!-- ── Section: Informations générales ── -->
+            <l:SimpleForm
+                id="formOTPost"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                adjustLabelSpan="false"
+                columnsXL="2" columnsL="2" columnsM="1"
+                class="sapUiSmallMargin">
+
+                <l:title>
+                    <core:Title text="Informations Générales" icon="sap-icon://detail-view" />
+                </l:title>
+
+                <l:content>
+
+                    <!-- COL LEFT -->
+
+                    <!-- Équipement -->
+                    <Label text="Équipement" required="true" />
+                    <HBox alignItems="Center">
+                        <Input
+                            id="inputPostEquip"
+                            value="{/op_equipDesc}"
+                            placeholder="Rechercher un équipement..."
+                            editable="false"
+                            width="calc(100% - 44px)"
+                            valueState="{/op_equipState}"
+                            valueStateText="L'équipement est obligatoire." />
+                        <Button icon="sap-icon://value-help" press="onEquipValueHelp" />
+                    </HBox>
+
+                    <!-- Poste de Travail -->
+                    <Label text="Poste de Travail" />
+                    <HBox alignItems="Center">
+                        <Input
+                            id="inputPostWC"
+                            value="{/op_wcDesc}"
+                            placeholder="Auto-rempli depuis l'équipement"
+                            editable="false"
+                            width="calc(100% - 44px)" />
+                        <Button icon="sap-icon://value-help" press="onWCValueHelp" />
+                    </HBox>
+
+                    <!-- Arrêt Machine -->
+                    <Label text="Arrêt Machine" />
+                    <CheckBox
+                        id="checkPostArret"
+                        selected="{/op_arretMachine}"
+                        select="onArretChange"
+                        text="Panne / Arrêt de production" />
+
+                    <!-- Date Début -->
+                    <Label text="Date / Heure Début" required="true" />
+                    <DateTimePicker
+                        id="dtpDebut"
+                        value="{/op_dateDebut}"
+                        valueFormat="yyyy-MM-ddTHH:mm:ss"
+                        displayFormat="dd/MM/yyyy HH:mm"
+                        placeholder="jj/mm/aaaa hh:mm"
+                        width="100%"
+                        valueState="{/op_dateDebutState}"
+                        valueStateText="La date de début est obligatoire." />
+
+                    <!-- Date Fin -->
+                    <Label text="Date / Heure Fin" required="true" />
+                    <DateTimePicker
+                        id="dtpFin"
+                        value="{/op_dateFin}"
+                        valueFormat="yyyy-MM-ddTHH:mm:ss"
+                        displayFormat="dd/MM/yyyy HH:mm"
+                        placeholder="jj/mm/aaaa hh:mm"
+                        width="100%"
+                        valueState="{/op_dateFinState}"
+                        valueStateText="La date de fin est obligatoire." />
+
+                    <!-- COL RIGHT -->
+
+                    <!-- Type d'Ordre -->
+                    <Label text="Type d'Ordre" required="true" />
+                    <Select
+                        id="selectPostType"
+                        selectedKey="{/op_orderType}"
+                        change="onOrderTypeChange"
+                        width="100%">
+                        <items>
+                            <core:Item key="ZCOR" text="Maintenance Corrective" />
+                            <core:Item key="ZPRE" text="Maintenance Préventive" />
+                            <core:Item key="ZMEJ" text="Amélioration" />
+                        </items>
+                    </Select>
+
+                    <!-- Type d'Avis (dérivé, lecture seule) -->
+                    <Label text="Type d'Avis (dérivé)" />
+                    <ObjectStatus
+                        text="{/op_notifTypeLabel}"
+                        state="Information"
+                        icon="sap-icon://alert" />
+
+                    <!-- Technicien -->
+                    <Label text="Technicien" required="true" />
+                    <HBox alignItems="Center">
+                        <Input
+                            id="inputPostTech"
+                            value="{/op_techName}"
+                            placeholder="Sélectionner un technicien..."
+                            editable="false"
+                            width="calc(100% - 44px)"
+                            valueState="{/op_techState}"
+                            valueStateText="Le technicien est obligatoire." />
+                        <Button icon="sap-icon://value-help" press="onTechValueHelp" />
+                    </HBox>
+
+                    <!-- Nombre d'Intervenants -->
+                    <Label text="Nombre d'Intervenants" />
+                    <StepInput
+                        id="stepHeadcount"
+                        value="{/op_headcount}"
+                        min="1" max="20" step="1"
+                        width="100%" />
+
+                </l:content>
+            </l:SimpleForm>
+
+            <!-- ── Section: Description ── -->
+            <l:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="2" labelSpanL="2" labelSpanM="3" labelSpanS="12"
+                columnsXL="1" columnsL="1" columnsM="1"
+                class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
+
+                <l:title>
+                    <core:Title text="Description et Causes" icon="sap-icon://notes" />
+                </l:title>
+
+                <l:content>
+                    <Label text="Description / Opérations" required="true" />
+                    <TextArea
+                        id="textareaPostDesc"
+                        value="{/op_description}"
+                        placeholder="Décrivez les opérations effectuées..."
+                        rows="4"
+                        growing="true"
+                        width="100%"
+                        valueState="{/op_descState}"
+                        valueStateText="La description est obligatoire." />
+
+                    <Label text="Catalogue Causes / Dommages" />
+                    <Input
+                        id="inputPostCatalogue"
+                        value="{/op_catalogue}"
+                        placeholder="Description libre des causes observées"
+                        width="100%" />
+                </l:content>
+            </l:SimpleForm>
+
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button text="Annuler" type="Default" icon="sap-icon://decline" press="onAnnuler" />
+                <Button text="Créer Ordre" type="Emphasized" icon="sap-icon://create-form" press="onCreerOrdre" />
+                <ToolbarSpacer />
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

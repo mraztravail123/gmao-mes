@@ -1,0 +1,150 @@
+<mvc:View
+    controllerName="gmao.app.controller.AcceptationAvis"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="pageAcceptation"
+        showNavButton="false"
+        busy="{/busy}"
+        busyIndicatorDelay="0">
+
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://home" press="onNavHome" tooltip="Retour au portail" />
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Acceptation / Refus d'un Avis" level="H2" titleStyle="H4" />
+                </contentMiddle>
+                <contentRight>
+                    <ObjectStatus title="Site" text="{/site}" state="Information" icon="sap-icon://map" />
+                    <ObjectStatus
+                        id="statusCountdown"
+                        title="Actualisation"
+                        text="{/aa_countdownText}"
+                        state="None"
+                        icon="sap-icon://synchronize"
+                        class="sapUiSmallMarginBegin" />
+                    <Button
+                        icon="sap-icon://synchronize"
+                        press="onManualRefresh"
+                        tooltip="Actualiser maintenant"
+                        class="sapUiSmallMarginBegin" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+
+            <!-- ── Filter toolbar ── -->
+            <Toolbar class="sapUiSmallMarginTop sapUiSmallMarginBegin sapUiSmallMarginEnd">
+                <Title text="Avis de Maintenance" level="H3" titleStyle="H5" />
+                <ToolbarSpacer />
+                <SearchField
+                    id="searchNotif"
+                    placeholder="Rechercher (N° Avis, équipement, description)..."
+                    search="onSearch"
+                    liveChange="onSearch"
+                    width="300px" />
+            </Toolbar>
+
+            <!-- ── Notifications table ── -->
+            <Table
+                id="tableNotif"
+                items="{/aa_notifications}"
+                mode="SingleSelectLeft"
+                selectionChange="onSelectionChange"
+                growing="true"
+                growingThreshold="20"
+                noDataText="Aucun avis en attente."
+                class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
+
+                <columns>
+                    <Column width="10rem"><Text text="Date" /></Column>
+                    <Column width="9rem"><Text text="N° Avis" /></Column>
+                    <Column><Text text="Équipement" /></Column>
+                    <Column width="14rem"><Text text="Description" /></Column>
+                    <Column width="8rem" hAlign="Center"><Text text="Arrêt Machine" /></Column>
+                    <Column width="9rem" hAlign="Center"><Text text="Statut" /></Column>
+                    <Column width="9rem"><Text text="N° OT" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <Text text="{path:'CreatedAt', formatter:'.fmtDate'}" />
+                            <ObjectIdentifier
+                                title="{NotifNo}"
+                                text="{path:'Type', formatter:'.fmtNotifType'}" />
+                            <ObjectIdentifier title="{EquipDesc}" text="{Equipment}" />
+                            <Text text="{path:'Description', formatter:'.fmtShort'}" />
+                            <ObjectStatus
+                                text="{path:'ArretMachine', formatter:'.fmtArretText'}"
+                                state="{path:'ArretMachine', formatter:'.fmtArretState'}" />
+                            <ObjectStatus
+                                text="{MesStatus}"
+                                state="{path:'MesStatus', formatter:'.fmtStatusState'}" />
+                            <Text text="{path:'OTNumber', formatter:'.fmtOTNumber'}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+            <!-- ── Detail panel (visible when row selected) ── -->
+            <Panel
+                id="panelDetail"
+                headerText="Détail de l'Avis sélectionné"
+                visible="{/aa_hasSelected}"
+                expandable="false"
+                class="sapUiSmallMargin">
+                <content>
+                    <l:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="2" labelSpanL="2" labelSpanM="3" labelSpanS="12"
+                        columnsXL="1" columnsL="1" columnsM="1">
+                        <l:content>
+                            <Label text="Description complète" />
+                            <Text text="{/aa_selected/Description}" wrapping="true" />
+                            <Label text="Texte Long" />
+                            <Text text="{/aa_selected/LongText}" wrapping="true" />
+                            <Label text="Demandeur" />
+                            <Text text="{/aa_selected/Requestor}" />
+                        </l:content>
+                    </l:SimpleForm>
+                </content>
+            </Panel>
+
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <Button
+                    text="Voir Commentaire Refus"
+                    icon="sap-icon://comment"
+                    press="onViewRefusComment"
+                    enabled="{/aa_canViewRefus}" />
+                <ToolbarSpacer />
+                <Button
+                    text="Refuser"
+                    type="Reject"
+                    icon="sap-icon://decline"
+                    press="onRefuser"
+                    enabled="{/aa_canAct}" />
+                <Button
+                    text="Approuver"
+                    type="Accept"
+                    icon="sap-icon://accept"
+                    press="onApprouver"
+                    enabled="{/aa_canAct}" />
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

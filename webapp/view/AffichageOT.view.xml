@@ -1,0 +1,179 @@
+<mvc:View
+    controllerName="gmao.app.controller.AffichageOT"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="pageAffichageOT"
+        showNavButton="false"
+        busy="{/busy}"
+        busyIndicatorDelay="0">
+
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://home" press="onNavHome" tooltip="Retour au portail" />
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Affichage / Modification OT" level="H2" titleStyle="H4" />
+                </contentMiddle>
+                <contentRight>
+                    <ObjectStatus title="Site"       text="{/site}"            state="Information" icon="sap-icon://map" />
+                    <ObjectStatus title="Technicien" text="{/currentUserName}" state="None"
+                                  icon="sap-icon://employee" class="sapUiSmallMarginBegin" />
+                    <Button
+                        text="OT à posteriori"
+                        icon="sap-icon://history"
+                        type="Emphasized"
+                        press="onNavOTPosteriori"
+                        class="sapUiSmallMarginBegin" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+
+            <!-- Filter bar -->
+            <Toolbar class="sapUiSmallMarginTop sapUiSmallMarginBegin sapUiSmallMarginEnd">
+                <CheckBox
+                    id="checkMyOTs"
+                    selected="{/ot_filterMine}"
+                    select="onFilterChange"
+                    text="Mes OTs uniquement" />
+                <ToolbarSpacer />
+                <SearchField
+                    id="searchOT"
+                    placeholder="N° OT, équipement..."
+                    search="onSearch"
+                    liveChange="onSearch"
+                    width="280px" />
+                <Button icon="sap-icon://synchronize" press="onRefresh" tooltip="Rafraîchir" />
+            </Toolbar>
+
+            <!-- Work Orders table -->
+            <Table
+                id="tableOT"
+                items="{/ot_workOrders}"
+                mode="SingleSelectLeft"
+                selectionChange="onSelectionChange"
+                growing="true"
+                growingThreshold="20"
+                noDataText="Aucun ordre de travail disponible."
+                class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
+
+                <columns>
+                    <Column width="10rem"><Text text="Date Création" /></Column>
+                    <Column width="9rem"><Text text="N° OT" /></Column>
+                    <Column><Text text="Équipement" /></Column>
+                    <Column width="14rem"><Text text="Description OT" /></Column>
+                    <Column width="9rem"><Text text="Technicien" /></Column>
+                    <Column width="9rem" hAlign="Center"><Text text="Statut" /></Column>
+                    <Column width="8rem" hAlign="Center"><Text text="A posteriori" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <Text text="{path:'CreatedAt', formatter:'.fmtDate'}" />
+                            <ObjectIdentifier
+                                title="{OTNo}"
+                                text="{path:'Type', formatter:'.fmtOTType'}" />
+                            <ObjectIdentifier title="{EquipDesc}" text="{Equipment}" />
+                            <Text text="{path:'Description', formatter:'.fmtShort'}" />
+                            <Text text="{TechnicianName}" />
+                            <ObjectStatus
+                                text="{MesStatus}"
+                                state="{path:'MesStatus', formatter:'.fmtStatusState'}" />
+                            <ObjectStatus
+                                text="{path:'APosteriori', formatter:'.fmtAPostText'}"
+                                state="{path:'APosteriori', formatter:'.fmtAPostState'}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+            <!-- Detail panel -->
+            <Panel
+                id="panelOTDetail"
+                headerText="Détail de l'OT sélectionné"
+                visible="{/ot_hasSelected}"
+                expandable="false"
+                class="sapUiSmallMargin">
+                <content>
+                    <l:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="2" labelSpanL="2" labelSpanM="3" labelSpanS="12"
+                        columnsXL="1" columnsL="1" columnsM="1">
+                        <l:content>
+                            <Label text="Description OT" />
+                            <Text text="{/ot_selected/Description}" wrapping="true" />
+                            <Label text="Durée prévue" />
+                            <Text text="{/ot_selectedDuration}" />
+                            <Label text="Intervenants" />
+                            <Text text="{/ot_selected/Headcount}" />
+                            <Label text="Démarré le" />
+                            <Text text="{/ot_selectedStartedAt}" />
+                        </l:content>
+                    </l:SimpleForm>
+                </content>
+            </Panel>
+
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <!-- Démarrer: only enabled for assigned tech + En attente status -->
+                <Button
+                    id="btnDemarrer"
+                    text="Démarrer"
+                    icon="sap-icon://play"
+                    type="Accept"
+                    press="onDemarrer"
+                    enabled="{/ot_canStart}" />
+
+                <!-- Rejoindre: for other techs when En cours or Suspendu -->
+                <Button
+                    id="btnRejoindre"
+                    text="Rejoindre"
+                    icon="sap-icon://add-employee"
+                    type="Default"
+                    press="onRejoindre"
+                    enabled="{/ot_canJoin}" />
+
+                <Button
+                    id="btnPause"
+                    text="Pause"
+                    icon="sap-icon://pause"
+                    type="Default"
+                    press="onPause"
+                    enabled="{/ot_canPause}" />
+
+                <Button
+                    id="btnTerminer"
+                    text="Terminer"
+                    icon="sap-icon://complete"
+                    type="Emphasized"
+                    press="onTerminer"
+                    enabled="{/ot_canClose}" />
+
+                <ToolbarSpacer />
+
+                <!-- Réassigner: only enabled for assigned tech -->
+                <Button
+                    id="btnReassigner"
+                    text="Réassigner"
+                    icon="sap-icon://employee-rejections"
+                    type="Default"
+                    press="onReassigner"
+                    enabled="{/ot_canReassign}" />
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

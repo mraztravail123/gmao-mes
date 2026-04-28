@@ -1,0 +1,116 @@
+{
+    "_version": "1.58.0",
+    "sap.app": {
+        "id": "gmao.app",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "applicationVersion": { "version": "1.0.0" },
+        "dataSources": {}
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": { "desktop": true, "tablet": true, "phone": false }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "gmao.app.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "appView"
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {},
+                "sap.f": {}
+            }
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "gmao.app.i18n.i18n"
+                }
+            },
+            "": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {
+                    "data": {}
+                }
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "gmao.app.view",
+                "controlId": "appNavContainer",
+                "controlAggregation": "pages",
+                "async": true
+            },
+            "routes": [
+                {
+                    "name": "home",
+                    "pattern": "",
+                    "target": ["home"]
+                },
+                {
+                    "name": "creationAvis",
+                    "pattern": "creation-avis",
+                    "target": ["creationAvis"]
+                },
+                {
+                    "name": "acceptationAvis",
+                    "pattern": "acceptation-avis",
+                    "target": ["acceptationAvis"]
+                },
+                {
+                    "name": "affichageOT",
+                    "pattern": "affichage-ot",
+                    "target": ["affichageOT"]
+                },
+                {
+                    "name": "otPosteriori",
+                    "pattern": "ot-posteriori",
+                    "target": ["otPosteriori"]
+                }
+            ],
+            "targets": {
+                "home": {
+                    "viewType": "XML",
+                    "viewId": "home",
+                    "viewName": "Home",
+                    "viewLevel": 1
+                },
+                "creationAvis": {
+                    "viewType": "XML",
+                    "viewId": "creationAvis",
+                    "viewName": "CreationAvis",
+                    "viewLevel": 2
+                },
+                "acceptationAvis": {
+                    "viewType": "XML",
+                    "viewId": "acceptationAvis",
+                    "viewName": "AcceptationAvis",
+                    "viewLevel": 2
+                },
+                "affichageOT": {
+                    "viewType": "XML",
+                    "viewId": "affichageOT",
+                    "viewName": "AffichageOT",
+                    "viewLevel": 2
+                },
+                "otPosteriori": {
+                    "viewType": "XML",
+                    "viewId": "otPosteriori",
+                    "viewName": "OTPosteriori",
+                    "viewLevel": 3
+                }
+            }
+        }
+    }
+}
